@@ -519,8 +519,15 @@ def test_e2e_orphaned_busy_child_becomes_candidate(tmp_path):
     table = ProcFsTable()
     state = {"first_seen": {}, "pidmap": {}}
     try:
+        # A 50ms window + the production 30% CPU threshold flakes under
+        # load: the busy child can be starved below 30% within the window
+        # (scout 2026-11-29: "idle (20% < 30%)"). 300ms (~30 jiffies) is
+        # long enough for a runnable busy-loop to get scheduled, and a
+        # 1% floor still proves real /proc CPU deltas (≥1 tick) — the
+        # busy-vs-idle gate itself is covered by fake-table unit tests.
         kw = {"locks_dir": tmp_path, "sessions_db": tmp_path / "none.db",
-              "state": state, "grace_min": 0, "sample_sec": 0.05}
+              "state": state, "grace_min": 0, "sample_sec": 0.3,
+              "cpu_pct": 1}
         # sweep 1 — session alive: child recorded as its descendant
         scan(table, pid_map={child_pid: "fake-session"}, **kw)
         assert state["pidmap"], "child was not attributed on live sweep"
