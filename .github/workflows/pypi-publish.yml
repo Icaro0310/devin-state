@@ -53,7 +53,7 @@ jobs:
   verify:
     needs: resolve
     if: needs.resolve.outputs.mod != ''
-    uses: Icaro0310/devin-powerups/.github/workflows/verify-wheel-version.yml@9249702da6820ca14a1d15c7e80982dd72fdd339 # v1
+    uses: Icaro0310/devin-powerups/.github/workflows/verify-wheel-version.yml@d6867df4cf309b9e256a9dd212c5134b391ca0ad # v1
     with:
       package-dir: ${{ needs.resolve.outputs.dir }}
       module: ${{ needs.resolve.outputs.mod }}
