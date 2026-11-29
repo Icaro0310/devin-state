@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **CI** — `Icaro0310/devin-powerups/.github/workflows/verify-wheel-version.yml`
+  repin from `9249702` to `d6867df4` in `pypi-publish.yml` (dependabot).
 - **devin-janitor** — `report` now exits **3** (was 0) when the report is
   degraded: `classification_error`, any store entry carrying an `error`,
   or a failed `cleanup_tiers` pass. Read-only contract unchanged — 0 on a
